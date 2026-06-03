@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Find Train Tickets | Northern Railway Demo</title>
+    <style>.xnpe_async_hide{opacity:0 !important}</style>
+    <link rel="stylesheet" href="styles.css?v=3" />
+  </head>
+  <body class="results-page">
+    <div class="demo-banner">
+      This demo mock-up shows how Bloomreach tracking works on a rail booking journey.
+    </div>
+
+    <header class="site-header">
+      <div class="utility-bar" aria-label="Utility links">
+        <a href="#">Accessibility Tools</a>
+        <a href="#">Accessibility Hub</a>
+        <a href="#">Media</a>
+        <a href="#">Log in / Register</a>
+      </div>
+
+      <div class="main-nav">
+        <a class="brand" href="index.html" aria-label="Northern home">
+          <span class="brand-mark" aria-hidden="true">n</span>
+          <span class="brand-name">NORTHERN</span>
+        </a>
+
+        <nav class="primary-links" aria-label="Primary navigation">
+          <a href="tickets.html">Tickets</a>
+          <a href="#">Stations</a>
+          <a href="#">Destinations</a>
+          <a href="#">Help <i data-lucide="external-link" aria-hidden="true"></i></a>
+          <a href="#">Travelling With Us</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-button" type="button" aria-label="Search">
+            <i data-lucide="search" aria-hidden="true"></i>
+          </button>
+          <button class="service-button" type="button">Service Updates (6)</button>
+          <button class="cart-toggle" id="cart-toggle" type="button" aria-label="Open basket">
+            <i data-lucide="shopping-basket" aria-hidden="true"></i>
+            <span id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="benefit-strip results-strip" aria-label="Popular rail benefits">
+        <a href="#"><i data-lucide="badge-pound-sterling" aria-hidden="true"></i> No booking fees <span>›</span></a>
+        <a href="#"><i data-lucide="repeat-2" aria-hidden="true"></i> Swap your ticket on the day <span>›</span></a>
+        <a href="#"><i data-lucide="train-front" aria-hidden="true"></i> Live train times <span>›</span></a>
+        <a href="#"><i data-lucide="ticket" aria-hidden="true"></i> All UK trains <span>›</span></a>
+      </section>
+
+      <section class="booking-shell results-booking" aria-labelledby="booking-title">
+        <form class="booking-card" id="booking-form" action="tickets.html" method="get">
+          <h1 id="booking-title">Change your journey</h1>
+
+          <div class="route-row">
+            <label class="station-field">
+              <span>Leaving from</span>
+              <i data-lucide="map-pin" aria-hidden="true"></i>
+              <input id="from-station" name="from" list="station-options" value="Manchester Piccadilly" autocomplete="off" />
+            </label>
+
+            <button class="swap-button" id="swap-route" type="button" aria-label="Swap route">
+              <i data-lucide="arrow-left-right" aria-hidden="true"></i>
+            </button>
+
+            <label class="station-field">
+              <span>Going to</span>
+              <i data-lucide="map-pin" aria-hidden="true"></i>
+              <input id="to-station" name="to" list="station-options" value="Leeds" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="journey-row">
+            <label>
+              <span>Outbound</span>
+              <input id="travel-date" name="date" type="date" />
+            </label>
+            <label>
+              <span>Time</span>
+              <select id="travel-time" name="time">
+                <option>08:00</option>
+                <option>09:30</option>
+                <option>12:15</option>
+                <option>17:45</option>
+              </select>
+            </label>
+            <label>
+              <span>Passengers</span>
+              <select id="passengers" name="passengers">
+                <option value="1">1 adult</option>
+                <option value="2">2 adults</option>
+                <option value="3">2 adults, 1 child</option>
+                <option value="4">Family of 4</option>
+              </select>
+            </label>
+            <label>
+              <span>Railcard</span>
+              <select id="railcard" name="railcard">
+                <option value="none">No railcard</option>
+                <option value="family">Family & Friends</option>
+                <option value="young-person">16-25 Railcard</option>
+                <option value="senior">Senior Railcard</option>
+              </select>
+            </label>
+            <button class="primary-button" type="submit">Update tickets</button>
+          </div>
+        </form>
+
+        <datalist id="station-options">
+          <option value="Manchester Piccadilly"></option>
+          <option value="Leeds"></option>
+          <option value="York"></option>
+          <option value="Sheffield"></option>
+          <option value="Liverpool Lime Street"></option>
+          <option value="Newcastle"></option>
+          <option value="Carlisle"></option>
+          <option value="Hull"></option>
+          <option value="Blackpool North"></option>
+          <option value="Doncaster"></option>
+        </datalist>
+      </section>
+
+      <section class="content-grid results-content">
+        <div>
+          <section class="results-section" aria-labelledby="results-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Ticket results</p>
+                <h2 id="results-title">Recommended journeys</h2>
+              </div>
+              <p id="results-summary">Search a route to compare tickets.</p>
+            </div>
+            <div class="ticket-results" id="ticket-results"></div>
+          </section>
+        </div>
+
+        <aside class="side-panel" aria-label="Basket and Bloomreach tracking summary">
+          <section class="basket-card">
+            <div class="panel-heading">
+              <h2>Your basket</h2>
+              <span id="basket-status">Empty</span>
+            </div>
+            <div class="basket-items" id="basket-items"></div>
+            <div class="basket-total">
+              <span>Total</span>
+              <strong id="basket-total">£0.00</strong>
+            </div>
+            <button class="primary-button full-width" id="checkout-button" type="button" disabled>
+              Complete booking
+            </button>
+          </section>
+
+          <section class="event-card">
+            <div class="panel-heading">
+              <h2>What Bloomreach tracks</h2>
+              <button class="link-button" id="clear-events" type="button">Clear</button>
+            </div>
+            <ol id="event-log" class="event-log"></ol>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="bloomreach-snippet.js?v=1"></script>
+    <script src="script.js?v=3"></script>
+  </body>
+</html>
