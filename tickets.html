@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Find Train Tickets | Northern Railway Demo</title>
     <style>.xnpe_async_hide{opacity:0 !important}</style>
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body class="results-page">
     <div class="demo-banner">
@@ -63,7 +63,19 @@
             <label class="station-field">
               <span>Leaving from</span>
               <i data-lucide="map-pin" aria-hidden="true"></i>
-              <input id="from-station" name="from" list="station-options" value="Manchester Piccadilly" autocomplete="off" />
+              <select id="from-station" name="from" required>
+                <option value="">Select station</option>
+                <option value="Manchester Piccadilly">Manchester Piccadilly</option>
+                <option value="Leeds">Leeds</option>
+                <option value="York">York</option>
+                <option value="Sheffield">Sheffield</option>
+                <option value="Liverpool Lime Street">Liverpool Lime Street</option>
+                <option value="Newcastle">Newcastle</option>
+                <option value="Carlisle">Carlisle</option>
+                <option value="Hull">Hull</option>
+                <option value="Blackpool North">Blackpool North</option>
+                <option value="Doncaster">Doncaster</option>
+              </select>
             </label>
 
             <button class="swap-button" id="swap-route" type="button" aria-label="Swap route">
@@ -73,7 +85,19 @@
             <label class="station-field">
               <span>Going to</span>
               <i data-lucide="map-pin" aria-hidden="true"></i>
-              <input id="to-station" name="to" list="station-options" value="Leeds" autocomplete="off" />
+              <select id="to-station" name="to" required>
+                <option value="">Select station</option>
+                <option value="Manchester Piccadilly">Manchester Piccadilly</option>
+                <option value="Leeds">Leeds</option>
+                <option value="York">York</option>
+                <option value="Sheffield">Sheffield</option>
+                <option value="Liverpool Lime Street">Liverpool Lime Street</option>
+                <option value="Newcastle">Newcastle</option>
+                <option value="Carlisle">Carlisle</option>
+                <option value="Hull">Hull</option>
+                <option value="Blackpool North">Blackpool North</option>
+                <option value="Doncaster">Doncaster</option>
+              </select>
             </label>
           </div>
 
@@ -113,18 +137,6 @@
           </div>
         </form>
 
-        <datalist id="station-options">
-          <option value="Manchester Piccadilly"></option>
-          <option value="Leeds"></option>
-          <option value="York"></option>
-          <option value="Sheffield"></option>
-          <option value="Liverpool Lime Street"></option>
-          <option value="Newcastle"></option>
-          <option value="Carlisle"></option>
-          <option value="Hull"></option>
-          <option value="Blackpool North"></option>
-          <option value="Doncaster"></option>
-        </datalist>
       </section>
 
       <section class="content-grid results-content">
@@ -172,6 +184,6 @@
 
     <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
     <script src="bloomreach-snippet.js?v=1"></script>
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
   </body>
 </html>

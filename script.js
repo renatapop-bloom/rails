@@ -100,7 +100,11 @@ function init() {
 
   if (isResultsPage) {
     state.lastSearch = search;
-    renderResults(buildResults(search), search);
+    if (hasRoute(search)) {
+      renderResults(buildResults(search), search);
+    } else {
+      renderEmptyResults();
+    }
   }
   renderBasket();
   trackEvent("page_view", {
@@ -119,8 +123,8 @@ function getInitialSearchPayload() {
   tomorrow.setDate(tomorrow.getDate() + 1);
 
   return {
-    from: params.get("from") || "Manchester Piccadilly",
-    to: params.get("to") || "Leeds",
+    from: params.get("from") || "",
+    to: params.get("to") || "",
     date: params.get("date") || tomorrow.toISOString().slice(0, 10),
     time: params.get("time") || "08:00",
     passengers: Number(params.get("passengers") || 1),
@@ -151,6 +155,17 @@ function getSearchPayload() {
 function handleSearch(event) {
   event.preventDefault();
   const search = getSearchPayload();
+
+  if (!hasRoute(search)) {
+    showToast("Please choose where you are travelling from and to");
+    return;
+  }
+
+  if (search.from === search.to) {
+    showToast("Please choose two different stations");
+    return;
+  }
+
   state.lastSearch = search;
   const results = buildResults(search);
 
@@ -253,6 +268,18 @@ function renderResults(results, search = getSearchPayload()) {
   });
 }
 
+function renderEmptyResults() {
+  if (!elements.results || !elements.resultsSummary) return;
+
+  elements.resultsSummary.textContent = "Choose a route to compare tickets.";
+  elements.results.innerHTML = `
+    <article class="empty-results">
+      <strong>Start by selecting your stations</strong>
+      <p>Pick a departure and destination above, then update tickets to see available journeys.</p>
+    </article>
+  `;
+}
+
 function addToBasket(ticket) {
   state.cart.push(ticket);
   trackEvent("add_to_cart", ticketPayload(ticket));
@@ -322,13 +349,17 @@ function swapRoute() {
   elements.from.value = elements.to.value;
   elements.to.value = from;
   const search = getSearchPayload();
-  if (isResultsPage) {
+  if (isResultsPage && hasRoute(search)) {
     renderResults(buildResults(search), search);
   }
   trackEvent("route_swap", {
     from: search.from,
     to: search.to
   });
+}
+
+function hasRoute(search) {
+  return Boolean(search.from && search.to);
 }
 
 function ticketPayload(ticket) {

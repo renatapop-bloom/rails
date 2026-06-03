@@ -286,7 +286,9 @@ main {
   width: 20px;
 }
 
-.station-field input {
+.station-field select {
+  appearance: auto;
+  background: #fff;
   border: 0;
   color: var(--navy-dark);
   font-size: 1rem;
@@ -295,6 +297,11 @@ main {
   min-width: 0;
   outline: 0;
   padding: 0;
+  width: 100%;
+}
+
+.station-field select:invalid {
+  color: var(--muted);
 }
 
 .swap-button {
@@ -561,6 +568,25 @@ main {
 
 .ticket-card + .ticket-card {
   border-top: 1px solid var(--line);
+}
+
+.empty-results {
+  padding: 22px 20px;
+}
+
+.empty-results strong {
+  display: block;
+  font-size: 1.12rem;
+  margin-bottom: 6px;
+}
+
+.empty-results p {
+  color: var(--muted);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.92rem;
+  font-stretch: normal;
+  line-height: 1.45;
+  margin: 0;
 }
 
 .journey-time {
